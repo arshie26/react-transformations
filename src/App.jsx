@@ -7,7 +7,6 @@ import BilingualReact1 from './pages/BilingualReact/BilingualRoadmap_v1'
 import BilingualReact2 from './pages/BilingualReact2/BilingualRoadmap_v2'
 import Home from './pages/Home/Home'
 import './index.css'
-import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
