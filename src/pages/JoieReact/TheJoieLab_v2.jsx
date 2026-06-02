@@ -25,18 +25,7 @@
  */
 
 import { useState } from "react";
-
-// ─── Brand Colors ──────────────────────────────────────────────
-const PINK       = "#E84393";
-const TEAL       = "#4DC8C8";
-const GREEN      = "#8CC63F";
-const ORANGE     = "#F7941D";
-const PURPLE     = "#9B59B6";
-const YELLOW     = "#FFF176";
-const BG_PINK    = "#FDF0F5";
-const BG_WHITE   = "#FFFFFF";
-const TEXT_DARK  = "#2D2D2D";
-const TEXT_MID   = "#666666";
+import "./TheJoieLab_v2.css";
 
 // ─── Data ──────────────────────────────────────────────────────
 const painPoints = [
@@ -76,7 +65,7 @@ const offers = [
   {
     name: "Joie Scholar Pass",
     tagline: "Your all-access pass to joyful learning",
-    color: TEAL,
+    theme: "teal",
     price: "$7/month",
     priceNote: "or $47/year — lock in for life",
     description: "One membership. Hundreds of done-for-you STEAM lessons, printables, cooking science, story-based units, and seasonal bundles — ready to download and use today.",
@@ -93,7 +82,7 @@ const offers = [
   {
     name: "ACT Mastery Bootcamp",
     tagline: "10 weeks to test-day confidence",
-    color: ORANGE,
+    theme: "orange",
     price: "$400",
     priceNote: "Founder's rate — limited spots",
     description: "The ACT is designed to trick even the smartest kids. This 10-week bootcamp teaches your teen exactly how to take the test — not just how to know the material.",
@@ -134,7 +123,7 @@ const faqs = [
 
 function NavBar() {
   return (
-    <nav className="w-full px-6 py-4 flex items-center justify-between max-w-5xl mx-auto">
+    <nav className="joie-nav w-full px-6 py-4 flex items-center justify-between max-w-5xl mx-auto">
       <img
         src="../assets/joielab-logo.png"
         alt="The Joie Lab"
@@ -142,8 +131,7 @@ function NavBar() {
       />
       <a
         href="#join"
-        className="text-sm font-bold px-5 py-2 rounded-full text-white transition-opacity hover:opacity-90 shadow-sm"
-        style={{ backgroundColor: PINK, fontFamily: "Nunito, sans-serif" }}
+        className="joie-nav__cta joie-btn text-sm font-bold px-5 py-2 rounded-full text-white shadow-sm"
       >
         Join the Lab 🧪
       </a>
@@ -153,49 +141,35 @@ function NavBar() {
 
 function Hero() {
   return (
-    <section className="max-w-4xl mx-auto px-6 pt-10 pb-20 text-center">
-      <div
-        className="inline-block text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6"
-        style={{ backgroundColor: YELLOW, color: TEXT_DARK, fontFamily: "Nunito, sans-serif" }}
-      >
+    <section className="joie-hero max-w-4xl mx-auto px-6 pt-10 pb-20 text-center">
+      <div className="joie-hero__badge inline-block text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6">
         ✨ STEAM Learning for Real Families
       </div>
-      <h1
-        className="text-4xl md:text-6xl font-bold leading-tight mb-6"
-        style={{ color: PINK, fontFamily: "Fredoka One, cursive" }}
-      >
+      <h1 className="joie-hero__title text-4xl md:text-6xl font-bold leading-tight mb-6">
         Make learning{" "}
-        <span style={{ color: TEAL }}>joyful again.</span>
+        <span className="joie-hero__title-accent">joyful again.</span>
       </h1>
-      <p
-        className="text-lg md:text-xl max-w-2xl mx-auto mb-5 leading-relaxed"
-        style={{ color: TEXT_DARK, fontFamily: "Nunito, sans-serif" }}
-      >
+      <p className="joie-hero__lead text-lg md:text-xl max-w-2xl mx-auto mb-5 leading-relaxed">
         Picture this: your kids are actually excited about science. You didn't spend last night hunting for lesson ideas. And December didn't sneak up on you with nothing ready to go.
       </p>
-      <p
-        className="text-base max-w-xl mx-auto mb-10 leading-relaxed"
-        style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}
-      >
+      <p className="joie-hero__sub text-base max-w-xl mx-auto mb-10 leading-relaxed">
         That's the Joie Lab. Done-for-you STEAM bundles, story-based units, and seasonal resources — low-prep, high-joy, and ready to download today.
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
         <a
           href="#join"
-          className="inline-block text-white font-bold px-10 py-4 rounded-full text-lg shadow-md transition-opacity hover:opacity-90"
-          style={{ backgroundColor: PINK, fontFamily: "Nunito, sans-serif" }}
+          className="joie-hero__cta joie-btn inline-block text-white font-bold px-10 py-4 rounded-full text-lg shadow-md"
         >
           Join Joie Scholar Pass 🎉
         </a>
         <a
           href="#offers"
-          className="text-sm font-semibold underline underline-offset-4"
-          style={{ color: TEAL, fontFamily: "Nunito, sans-serif" }}
+          className="joie-link--teal text-sm font-semibold underline underline-offset-4"
         >
           See all offers →
         </a>
       </div>
-      <p className="text-xs mt-4" style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}>
+      <p className="joie-hero__fine-print text-xs mt-4">
         Monthly membership from $7/month · Cancel anytime
       </p>
     </section>
@@ -204,35 +178,22 @@ function Hero() {
 
 function PainPoints() {
   return (
-    <section className="py-20 px-6" style={{ backgroundColor: BG_WHITE }}>
+    <section className="joie-pain-points py-20 px-6">
       <div className="max-w-4xl mx-auto">
-        <h2
-          className="text-3xl md:text-4xl font-bold text-center mb-4"
-          style={{ color: TEXT_DARK, fontFamily: "Fredoka One, cursive" }}
-        >
+        <h2 className="joie-heading text-3xl md:text-4xl font-bold text-center mb-4">
           Does this sound familiar?
         </h2>
-        <p
-          className="text-center text-lg mb-14 max-w-xl mx-auto"
-          style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}
-        >
+        <p className="joie-body joie-body--mid text-center text-lg mb-14 max-w-xl mx-auto">
           You didn't sign up for this to spend your evenings wrestling with curriculum decisions. But here you are — toggling between 27 tabs and wondering where the joy went.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {painPoints.map((p, i) => (
-            <div
-              key={i}
-              className="rounded-2xl p-6 shadow-sm"
-              style={{ border: "2px solid #FCE4F0", backgroundColor: BG_PINK }}
-            >
+            <div key={i} className="joie-pain-points__card rounded-2xl p-6 shadow-sm">
               <div className="text-3xl mb-3">{p.emoji}</div>
-              <h3
-                className="font-bold text-base mb-2"
-                style={{ color: TEXT_DARK, fontFamily: "Nunito, sans-serif" }}
-              >
+              <h3 className="joie-pain-points__card-title font-bold text-base mb-2">
                 {p.headline}
               </h3>
-              <p className="text-sm leading-relaxed" style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}>
+              <p className="joie-pain-points__card-body text-sm leading-relaxed">
                 {p.body}
               </p>
             </div>
@@ -244,36 +205,28 @@ function PainPoints() {
 }
 
 // Trust Builder 2 — Testimonial Card Component
-function TestimonialCard({ summary, quote, name, business, image, bg, accentColor }) {
+function TestimonialCard({ summary, quote, name, business, accent, bg }) {
   return (
-    <section className="py-10 px-6" style={{ backgroundColor: bg || BG_WHITE }}>
+    <section
+      className={`joie-testimonial joie-testimonial--bg-${bg} joie-testimonial--accent-${accent} py-10 px-6`}
+    >
       <div className="max-w-2xl mx-auto">
-        <div
-          className="rounded-2xl p-7 shadow-sm"
-          style={{ backgroundColor: BG_WHITE, border: `2px solid ${accentColor || "#FCE4F0"}` }}
-        >
-          <p
-            className="font-bold text-base md:text-lg mb-4"
-            style={{ color: accentColor || PINK, fontFamily: "Fredoka One, cursive" }}
-          >
+        <div className="joie-testimonial__card rounded-2xl p-7 shadow-sm">
+          <p className="joie-testimonial__summary font-bold text-base md:text-lg mb-4">
             "{summary}"
           </p>
-          <p
-            className="text-sm italic leading-relaxed mb-6"
-            style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}
-          >
+          <p className="joie-testimonial__quote text-sm italic leading-relaxed mb-6">
             "{quote}"
           </p>
           <div className="flex items-center gap-4">
-            <div
-              className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0"
-              style={{ backgroundColor: accentColor || PINK }}
-            >
+            <div className="joie-testimonial__avatar w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
               {name.charAt(0)}
             </div>
             <div>
-              <p className="font-bold text-sm" style={{ color: TEXT_DARK, fontFamily: "Nunito, sans-serif" }}>{name}</p>
-              {business && <p className="text-xs" style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}>{business}</p>}
+              <p className="joie-testimonial__name font-bold text-sm">{name}</p>
+              {business && (
+                <p className="joie-testimonial__business text-xs">{business}</p>
+              )}
             </div>
           </div>
         </div>
@@ -288,8 +241,8 @@ function Testimonial1() {
       summary="This course brought so much joy — and the confidence to make real income from it."
       quote="Oh, how thankful I am for this VIP Day! Before, I had no insight on what to do after college and it was very convincing being a part of this amazing course has brought so much clarity to what I'm capable of and how I can make medical income from the comfort of my own home. Thank you so much!"
       name="Mariah"
-      accentColor={TEAL}
-      bg={BG_PINK}
+      accent="teal"
+      bg="pink"
     />
   );
 }
@@ -300,8 +253,8 @@ function Testimonial2() {
       summary="Exactly what she needed — she loved every project inside."
       quote="The kids absolutely loved the project! Can't wait to do more."
       name="Kim"
-      accentColor={ORANGE}
-      bg={BG_WHITE}
+      accent="orange"
+      bg="white"
     />
   );
 }
@@ -314,54 +267,38 @@ function Testimonial3() {
       quote="I'd been through so many curricula that looked great and sat untouched after the first week. The Joie Lab bundles are the first thing my daughter has actually asked to come back to. I didn't even have to suggest it. That alone is worth every penny."
       name="Sarah M."
       business="Homeschool mom of 3"
-      accentColor={GREEN}
-      bg={BG_PINK}
+      accent="green"
+      bg="pink"
     />
   );
 }
 
 function CredibilityBridge() {
   return (
-    <section className="py-20 px-6" style={{ backgroundColor: PINK }}>
+    <section className="joie-credibility py-20 px-6">
       <div className="max-w-3xl mx-auto">
         <div className="flex flex-col md:flex-row gap-10 items-center">
           <div className="flex-shrink-0">
             <img
               src="https://madamambition.com/wp-content/uploads/2023/06/39-Kelsi-scaled.jpg"
               alt="Kelsi Taylor"
-              className="w-40 h-40 rounded-full object-cover object-top shadow-lg"
-              style={{ border: "4px solid white" }}
+              className="joie-credibility__photo w-40 h-40 rounded-full object-cover object-top shadow-lg"
             />
           </div>
           <div>
-            <p
-              className="text-xs font-bold uppercase tracking-widest mb-3 opacity-80"
-              style={{ color: "white", fontFamily: "Nunito, sans-serif" }}
-            >
+            <p className="joie-credibility__eyebrow text-xs font-bold uppercase tracking-widest mb-3 opacity-80">
               Hi, I'm Kelsi 👋
             </p>
-            <h2
-              className="text-3xl md:text-4xl font-bold text-white mb-5 leading-snug"
-              style={{ fontFamily: "Fredoka One, cursive" }}
-            >
+            <h2 className="joie-credibility__title joie-heading--white text-3xl md:text-4xl font-bold mb-5 leading-snug">
               Valedictorian. Turned down Harvard. Chose joy instead.
             </h2>
-            <p
-              className="text-base leading-relaxed mb-4"
-              style={{ color: "#FCE4F0", fontFamily: "Nunito, sans-serif" }}
-            >
+            <p className="joie-credibility__body text-base leading-relaxed mb-4">
               I have a master's in Medical Microbiology. I spent years editing scientific publications and working in clinical research. And then I had a come-to-Jesus moment with myself — took out a piece of paper and asked, "Out of everything I've ever done, what did I actually love?" The answer changed everything.
             </p>
-            <p
-              className="text-base leading-relaxed mb-4"
-              style={{ color: "#FCE4F0", fontFamily: "Nunito, sans-serif" }}
-            >
+            <p className="joie-credibility__body text-base leading-relaxed mb-4">
               I homeschool my son. We've visited 28 states in 3 years, learning through real-world experiences wherever we land. I built The Joie Lab because I wanted other families to feel that same spark — curiosity, connection, and learning that doesn't feel like work.
             </p>
-            <p
-              className="text-base leading-relaxed"
-              style={{ color: "#FCE4F0", fontFamily: "Nunito, sans-serif" }}
-            >
+            <p className="joie-credibility__body text-base leading-relaxed">
               Every resource in the Joie Lab is built by someone who actually knows the science — and knows what it's like to teach it to a kid who'd rather be doing something else.
             </p>
           </div>
@@ -382,67 +319,47 @@ function TrustedBy() {
 
 function OffersSection() {
   return (
-    <section id="offers" className="py-20 px-6" style={{ backgroundColor: BG_WHITE }}>
+    <section id="offers" className="joie-offers py-20 px-6">
       <div className="max-w-4xl mx-auto">
-        <h2
-          className="text-3xl md:text-4xl font-bold text-center mb-4"
-          style={{ color: TEXT_DARK, fontFamily: "Fredoka One, cursive" }}
-        >
+        <h2 className="joie-heading text-3xl md:text-4xl font-bold text-center mb-4">
           Ready to bring the joy back?
         </h2>
-        <p
-          className="text-center text-lg mb-14 max-w-2xl mx-auto"
-          style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}
-        >
+        <p className="joie-body joie-body--mid text-center text-lg mb-14 max-w-2xl mx-auto">
           Two ways to learn and launch with The Joie Lab.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {offers.map((offer, i) => (
             <div
               key={i}
-              className="rounded-2xl p-7 shadow-md flex flex-col"
-              style={{ border: `3px solid ${offer.color}`, backgroundColor: BG_PINK }}
+              className={`joie-offer joie-offer--${offer.theme} rounded-2xl p-7 shadow-md flex flex-col`}
             >
-              <div
-                className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4 self-start"
-                style={{ backgroundColor: offer.color, color: "white", fontFamily: "Nunito, sans-serif" }}
-              >
+              <div className="joie-offer__tag inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4 self-start">
                 {offer.tagline}
               </div>
-              <h3
-                className="text-2xl font-bold mb-2"
-                style={{ color: offer.color, fontFamily: "Fredoka One, cursive" }}
-              >
+              <h3 className="joie-offer__name text-2xl font-bold mb-2">
                 {offer.name}
               </h3>
-              <p
-                className="text-sm leading-relaxed mb-5"
-                style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}
-              >
+              <p className="joie-offer__description text-sm leading-relaxed mb-5">
                 {offer.description}
               </p>
               <ul className="space-y-2 mb-6 flex-1">
                 {offer.includes.map((item, j) => (
-                  <li key={j} className="flex gap-2 items-start text-sm" style={{ color: TEXT_DARK, fontFamily: "Nunito, sans-serif" }}>
-                    <span style={{ color: offer.color }} className="flex-shrink-0 mt-0.5">✓</span>
+                  <li key={j} className="joie-offer__list-item flex gap-2 items-start text-sm">
+                    <span className="joie-offer__check flex-shrink-0 mt-0.5">✓</span>
                     {item}
                   </li>
                 ))}
               </ul>
               <div className="mt-auto">
-                <p
-                  className="text-3xl font-bold mb-1"
-                  style={{ color: offer.color, fontFamily: "Fredoka One, cursive" }}
-                >
+                <p className="joie-offer__price text-3xl font-bold mb-1">
                   {offer.price}
                 </p>
-                <p className="text-xs mb-4" style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}>
+                <p className="joie-offer__price-note text-xs mb-4">
                   {offer.priceNote}
                 </p>
                 <a
                   href="#join"
-                  className="inline-block w-full text-center text-white font-bold px-6 py-3 rounded-full text-sm transition-opacity hover:opacity-90"
-                  style={{ backgroundColor: offer.color, fontFamily: "Nunito, sans-serif" }}
+                  className="joie-offer__cta joie-btn inline-block w-full text-center font-bold px-6 py-3 rounded-full text-sm"
                 >
                   Get Started →
                 </a>
@@ -457,20 +374,14 @@ function OffersSection() {
 
 function Transformation() {
   return (
-    <section className="py-20 px-6" style={{ backgroundColor: BG_PINK }}>
+    <section className="joie-transformation py-20 px-6">
       <div className="max-w-4xl mx-auto">
-        <h2
-          className="text-3xl md:text-4xl font-bold text-center mb-14"
-          style={{ color: TEXT_DARK, fontFamily: "Fredoka One, cursive" }}
-        >
+        <h2 className="joie-heading text-3xl md:text-4xl font-bold text-center mb-14">
           Here's what changes.
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="rounded-2xl p-8" style={{ backgroundColor: "#FFF0F5", border: "2px solid #F5B8D4" }}>
-            <p
-              className="text-xs font-bold uppercase tracking-widest mb-6"
-              style={{ color: "#C0706A", fontFamily: "Nunito, sans-serif" }}
-            >
+          <div className="joie-transformation__before rounded-2xl p-8">
+            <p className="joie-transformation__before-label text-xs font-bold uppercase tracking-widest mb-6">
               ✕ Before The Joie Lab
             </p>
             {[
@@ -483,15 +394,12 @@ function Transformation() {
             ].map((item, i) => (
               <div key={i} className="flex gap-3 mb-3">
                 <span className="text-red-400 flex-shrink-0">✕</span>
-                <p className="text-sm leading-relaxed" style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}>{item}</p>
+                <p className="joie-transformation__item-text text-sm leading-relaxed">{item}</p>
               </div>
             ))}
           </div>
-          <div className="rounded-2xl p-8" style={{ backgroundColor: "#F0FBF5", border: `2px solid ${GREEN}` }}>
-            <p
-              className="text-xs font-bold uppercase tracking-widest mb-6"
-              style={{ color: GREEN, fontFamily: "Nunito, sans-serif" }}
-            >
+          <div className="joie-transformation__after rounded-2xl p-8">
+            <p className="joie-transformation__after-label text-xs font-bold uppercase tracking-widest mb-6">
               ✓ With The Joie Lab
             </p>
             {[
@@ -503,8 +411,10 @@ function Transformation() {
               "Learning feels like the adventure you always wanted it to be"
             ].map((item, i) => (
               <div key={i} className="flex gap-3 mb-3">
-                <span className="flex-shrink-0" style={{ color: GREEN }}>✓</span>
-                <p className="text-sm leading-relaxed font-medium" style={{ color: TEXT_DARK, fontFamily: "Nunito, sans-serif" }}>{item}</p>
+                <span className="joie-transformation__after-check flex-shrink-0">✓</span>
+                <p className="joie-transformation__item-text joie-transformation__item-text--strong text-sm leading-relaxed font-medium">
+                  {item}
+                </p>
               </div>
             ))}
           </div>
@@ -516,40 +426,27 @@ function Transformation() {
 
 function JoinSection() {
   return (
-    <section id="join" className="py-24 px-6" style={{ backgroundColor: TEAL }}>
+    <section id="join" className="joie-join py-24 px-6">
       <div className="max-w-2xl mx-auto text-center">
-        <p
-          className="text-xs font-bold uppercase tracking-widest mb-4 opacity-75"
-          style={{ color: "white", fontFamily: "Nunito, sans-serif" }}
-        >
+        <p className="joie-join__eyebrow text-xs font-bold uppercase tracking-widest mb-4 opacity-75">
           Joie Scholar Pass
         </p>
-        <h2
-          className="text-4xl md:text-5xl font-bold text-white mb-4"
-          style={{ fontFamily: "Fredoka One, cursive" }}
-        >
+        <h2 className="joie-join__title joie-heading--white text-4xl md:text-5xl font-bold mb-4">
           $7 / month
         </h2>
-        <p
-          className="text-lg mb-3 leading-relaxed"
-          style={{ color: "#E0FAFA", fontFamily: "Nunito, sans-serif" }}
-        >
+        <p className="joie-join__lead text-lg mb-3 leading-relaxed">
           Or lock in $47/year — for the lifetime of your membership. Pay once, save now, and spend the year actually using it.
         </p>
-        <p
-          className="text-sm italic mb-10"
-          style={{ color: "#B2EDED", fontFamily: "Nunito, sans-serif" }}
-        >
+        <p className="joie-join__note text-sm italic mb-10">
           No more forgotten payments. No more "wait, was I supposed to renew?" Just one charge and a full library of resources ready when you are.
         </p>
         <a
           href="#"
-          className="inline-block font-bold px-12 py-5 rounded-full text-lg shadow-lg transition-opacity hover:opacity-90"
-          style={{ backgroundColor: PINK, color: "white", fontFamily: "Nunito, sans-serif" }}
+          className="joie-join__cta joie-btn inline-block font-bold px-12 py-5 rounded-full text-lg shadow-lg"
         >
           Join Joie Scholar Pass 🎉
         </a>
-        <p className="text-xs mt-5 opacity-60 text-white" style={{ fontFamily: "Nunito, sans-serif" }}>
+        <p className="joie-join__fine-print text-xs mt-5 opacity-60 text-white">
           Cancel anytime · Instant access to the full library
         </p>
       </div>
@@ -560,41 +457,31 @@ function JoinSection() {
 function FAQ() {
   const [open, setOpen] = useState(null);
   return (
-    <section className="py-20 px-6" style={{ backgroundColor: BG_WHITE }}>
+    <section className="joie-faq py-20 px-6">
       <div className="max-w-3xl mx-auto">
-        <h2
-          className="text-3xl md:text-4xl font-bold text-center mb-12"
-          style={{ color: TEXT_DARK, fontFamily: "Fredoka One, cursive" }}
-        >
+        <h2 className="joie-heading text-3xl md:text-4xl font-bold text-center mb-12">
           Got questions? 💛
         </h2>
         <div className="space-y-3">
           {faqs.map((faq, i) => (
             <div
               key={i}
-              className="rounded-2xl overflow-hidden"
-              style={{ border: `2px solid #FCE4F0` }}
+              className={`joie-faq__item rounded-2xl overflow-hidden${open === i ? " joie-faq__item--open" : ""}`}
             >
               <button
-                className="w-full text-left px-6 py-5 flex justify-between items-center"
-                style={{
-                  backgroundColor: open === i ? BG_PINK : BG_WHITE,
-                  fontFamily: "Nunito, sans-serif"
-                }}
+                type="button"
+                className="joie-faq__trigger w-full text-left px-6 py-5 flex justify-between items-center"
                 onClick={() => setOpen(open === i ? null : i)}
               >
-                <span className="font-bold text-sm md:text-base" style={{ color: TEXT_DARK }}>
+                <span className="joie-faq__question font-bold text-sm md:text-base">
                   {faq.q}
                 </span>
-                <span className="text-lg flex-shrink-0 ml-4" style={{ color: PINK }}>
+                <span className="joie-faq__icon text-lg flex-shrink-0 ml-4">
                   {open === i ? "−" : "+"}
                 </span>
               </button>
               {open === i && (
-                <div
-                  className="px-6 pb-5 text-sm leading-relaxed"
-                  style={{ color: TEXT_MID, backgroundColor: BG_PINK, fontFamily: "Nunito, sans-serif" }}
-                >
+                <div className="joie-faq__answer px-6 pb-5 text-sm leading-relaxed">
                   {faq.a}
                 </div>
               )}
@@ -608,24 +495,17 @@ function FAQ() {
 
 function FinalCTA() {
   return (
-    <section className="py-20 px-6" style={{ backgroundColor: PINK }}>
+    <section className="joie-final-cta py-20 px-6">
       <div className="max-w-2xl mx-auto text-center">
-        <h2
-          className="text-3xl md:text-4xl font-bold text-white mb-5 leading-snug"
-          style={{ fontFamily: "Fredoka One, cursive" }}
-        >
+        <h2 className="joie-final-cta__title joie-heading--white text-3xl md:text-4xl font-bold mb-5 leading-snug">
           Joy doesn't have to wait for a special occasion. 🧡
         </h2>
-        <p
-          className="text-lg mb-10 leading-relaxed"
-          style={{ color: "#FCE4F0", fontFamily: "Nunito, sans-serif" }}
-        >
+        <p className="joie-final-cta__body text-lg mb-10 leading-relaxed">
           The resources are built. The library is ready. And somewhere in your house, there's a kid who would absolutely lose it over a STEAM waffle experiment on a Saturday morning. You deserve to be that parent — without the scramble.
         </p>
         <a
           href="#join"
-          className="inline-block font-bold px-12 py-5 rounded-full text-lg shadow-lg transition-opacity hover:opacity-90"
-          style={{ backgroundColor: BG_WHITE, color: PINK, fontFamily: "Nunito, sans-serif" }}
+          className="joie-final-cta__btn joie-btn inline-block font-bold px-12 py-5 rounded-full text-lg shadow-lg"
         >
           Let's make learning fun again 🎉
         </a>
@@ -636,11 +516,11 @@ function FinalCTA() {
 
 function Footer() {
   return (
-    <footer className="py-8 px-6" style={{ backgroundColor: BG_PINK }}>
+    <footer className="joie-footer py-8 px-6">
       <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <img src="../assets/joielab-logo.png" alt="The Joie Lab" className="h-10 w-auto" />
-          <p className="text-sm" style={{ color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}>
+          <p className="joie-footer__copy text-sm">
             © {new Date().getFullYear()} The Joie Lab · Kelsi Taylor
           </p>
         </div>
@@ -648,8 +528,7 @@ function Footer() {
           href="https://arshtechguru.square.site"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs px-3 py-1 rounded-full transition-opacity hover:opacity-100 opacity-50"
-          style={{ backgroundColor: "#E8E8E8", color: TEXT_MID, fontFamily: "Nunito, sans-serif" }}
+          className="joie-footer__badge text-xs px-3 py-1 rounded-full transition-opacity hover:opacity-100 opacity-50"
         >
           ✦ Built by Arsh · Tech Concierge
         </a>
@@ -661,10 +540,7 @@ function Footer() {
 // ─── Page Assembly ─────────────────────────────────────────────
 export default function TheJoieLab() {
   return (
-    <div style={{ backgroundColor: BG_PINK }} className="min-h-screen">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
-      `}</style>
+    <div className="joie-page min-h-screen">
       <NavBar />
       <Hero />
       <PainPoints />

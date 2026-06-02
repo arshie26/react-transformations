@@ -25,19 +25,7 @@
  */
 
 import { useState, useEffect, useRef } from "react";
-
-// ─── Brand Colors ─────────────────────────────────────────────
-const SAGE       = "#7D9B76";
-const SAGE_LT    = "#C8DBC4";
-const SAGE_DIM   = "rgba(125,155,118,0.12)";
-const CORAL      = "#D97B6A";
-const CORAL_LT   = "#F2C4BB";
-const CREAM      = "#FAF7F2";
-const WARM_WHITE = "#FFFFFF";
-const DUSTY_ROSE = "#E8C4BD";
-const DARK       = "#2C2C2C";
-const MID        = "#666666";
-const MUTED      = "#999999";
+import "./BilingualRoadmap_v1.css";
 
 // ─── Scroll animation hook ─────────────────────────────────────
 function useInView(threshold = 0.12) {
@@ -45,41 +33,51 @@ function useInView(threshold = 0.12) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } },
+      ([e]) => {
+        if (e.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
       { threshold }
     );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
-  }, []);
+  }, [threshold]);
   return [ref, visible];
 }
 
-function Reveal({ children, delay = 0, direction = "up" }) {
+function Reveal({ children, delay, direction = "up" }) {
   const [ref, visible] = useInView();
-  const transforms = {
-    up: "translateY(32px)",
-    left: "translateX(-32px)",
-    right: "translateX(32px)",
-    none: "none"
-  };
+  const directionClass =
+    direction === "up"
+      ? ""
+      : `bilingual-reveal--${direction}`;
+  const delayAttr =
+    delay !== undefined && delay !== 0
+      ? { "data-delay": String(delay) }
+      : {};
+  const className = [
+    "bilingual-reveal",
+    directionClass,
+    visible ? "bilingual-reveal--visible" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div ref={ref} style={{
-      opacity: visible ? 1 : 0,
-      transform: visible ? "none" : transforms[direction],
-      transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`
-    }}>
+    <div ref={ref} className={className} {...delayAttr}>
       {children}
     </div>
   );
 }
 
-// ─── Divider ───────────────────────────────────────────────────
 function LeafDivider() {
   return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, margin: "0 auto 32px", maxWidth: 200 }}>
-      <div style={{ flex: 1, height: 1, backgroundColor: SAGE_LT }} />
-      <span style={{ fontSize: 16, color: SAGE }}>✦</span>
-      <div style={{ flex: 1, height: 1, backgroundColor: SAGE_LT }} />
+    <div className="bilingual-divider">
+      <div className="bilingual-divider__line" />
+      <span className="bilingual-divider__icon">✦</span>
+      <div className="bilingual-divider__line" />
     </div>
   );
 }
@@ -110,7 +108,7 @@ const services = [
     ],
     cta: "Find Out More →",
     link: "https://bilingualroadmap.systeme.io/coaching",
-    color: SAGE
+    theme: "sage",
   },
   {
     id: "online-course",
@@ -127,7 +125,7 @@ const services = [
     ],
     cta: "See More →",
     link: "https://bilingualroadmap.systeme.io/bilingual-roadmap-course",
-    color: CORAL
+    theme: "coral",
   },
   {
     id: "books",
@@ -144,8 +142,8 @@ const services = [
     ],
     cta: "Browse Books →",
     link: "https://amzn.eu/d/4iWkUWl",
-    color: "#A08B6E"
-  }
+    theme: "books",
+  },
 ];
 
 const freeResources = [
@@ -167,12 +165,44 @@ const testimonials = [
   { summary: "A bilingual household built with intention, purpose, and lasting impact.", quote: "Before starting, we struggled with consistency, had no real plan for our daughter's bilingual future, and lacked clear, shared goals as a family. The program changed all of that. We're now more confident and aligned as a family in our bilingual journey, and we highly recommend this program to anyone serious about raising bilingual children.", name: "Christina & Miguel", title: "Coaching clients", initial: "C" },
 ];
 
+const heroStats = [
+  { val: "20+", label: "Years of teaching experience" },
+  { val: "200+", label: "TV episodes presenting" },
+  { val: "2", label: "Books published" },
+];
+
+const aboutTimeline = [
+  { icon: "🎭", text: "Founded La Hora del Cuento — English children's theatre in Spain" },
+  { icon: "📺", text: "Presented 200+ episodes of national children's TV show in English" },
+  { icon: "🌍", text: "Founding member of Bilingual Family (formerly PEaCH)" },
+  { icon: "📚", text: "Author of Fluent Families + Toddler Talk Times Two" },
+];
+
+const navDropdownItems = [
+  { label: "📚 Books", href: "#books" },
+  { label: "💻 Online Course", href: "#online-course" },
+  { label: "🌿 Coaching", href: "#coaching" },
+];
+
+const footerLinks = [
+  { href: "https://bilingualroadmap.com/blog/", label: "Blog" },
+  { href: "https://bilingualroadmap.com/privacy-policy/", label: "Privacy Policy" },
+  { href: "https://bilingualroadmap.com/terms-and-conditions/", label: "Terms" },
+  { href: "mailto:hello@bilingualroadmap.com", label: "Contact" },
+];
+
+function handleImageError(img, fallbackClass) {
+  const wrap = img.closest(`.${fallbackClass}`);
+  if (wrap) wrap.classList.add(`${fallbackClass}--fallback`);
+  img.classList.add(`${img.classList[0]}--hidden`);
+}
+
 // ─── Components ────────────────────────────────────────────────
 
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 50);
@@ -180,101 +210,59 @@ function Nav() {
     return () => window.removeEventListener("scroll", h);
   }, []);
 
+  const navClass = ["bilingual-nav", scrolled ? "bilingual-nav--scrolled" : ""]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <nav style={{
-      position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-      padding: "14px 32px",
-      backgroundColor: scrolled ? "rgba(250,247,242,0.96)" : "transparent",
-      backdropFilter: scrolled ? "blur(12px)" : "none",
-      borderBottom: scrolled ? `1px solid ${SAGE_LT}` : "none",
-      transition: "all 0.4s ease",
-      display: "flex", alignItems: "center", justifyContent: "space-between"
-    }}>
+    <nav className={navClass}>
       <a href="#home">
-        <img
-          src="http://bilingualroadmap.com/wp-content/uploads/2021/05/Master_Logo-03.jpg"
-          alt="Bilingual Roadmap"
-          style={{ height: 44, width: "auto", objectFit: "contain" }}
-          onError={e => {
-            e.target.style.display = "none";
-            e.target.parentElement.innerHTML = '<span style="font-family:Playfair Display,serif;font-weight:700;font-size:16px;color:#7D9B76">Bilingual Roadmap</span>';
-          }}
-        />
+        {logoFailed ? (
+          <span className="bilingual-nav__logo-text">Bilingual Roadmap</span>
+        ) : (
+          <img
+            src="http://bilingualroadmap.com/wp-content/uploads/2021/05/Master_Logo-03.jpg"
+            alt="Bilingual Roadmap"
+            className="bilingual-nav__logo"
+            onError={() => setLogoFailed(true)}
+          />
+        )}
       </a>
 
-      {/* Desktop nav */}
-      <div style={{ display: "flex", alignItems: "center", gap: 32 }}>
-        {[
-          { label: "Home", href: "#home" },
-          { label: "About", href: "#about" },
-        ].map((item) => (
-          <a key={item.label} href={item.href} style={{
-            fontFamily: "Lato, sans-serif", fontSize: 14, fontWeight: 600,
-            color: DARK, textDecoration: "none", letterSpacing: "0.05em",
-            transition: "color 0.2s"
-          }}
-            onMouseEnter={e => e.currentTarget.style.color = SAGE}
-            onMouseLeave={e => e.currentTarget.style.color = DARK}
-          >{item.label}</a>
-        ))}
+      <div className="bilingual-nav__links">
+        <a href="#home" className="bilingual-nav__link">Home</a>
+        <a href="#about" className="bilingual-nav__link">About</a>
 
-        {/* Services dropdown */}
-        <div style={{ position: "relative" }}
+        <div
+          className="bilingual-nav__dropdown-wrap"
           onMouseEnter={() => setServicesOpen(true)}
           onMouseLeave={() => setServicesOpen(false)}
         >
-          <a href="#services" style={{
-            fontFamily: "Lato, sans-serif", fontSize: 14, fontWeight: 600,
-            color: DARK, textDecoration: "none", letterSpacing: "0.05em",
-            transition: "color 0.2s", cursor: "pointer"
-          }}>Services ▾</a>
+          <a href="#services" className="bilingual-nav__link">Services ▾</a>
           {servicesOpen && (
-            <div style={{
-              position: "absolute", top: "100%", left: "50%", transform: "translateX(-50%)",
-              backgroundColor: WARM_WHITE, borderRadius: 8, padding: "8px 0",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.12)", minWidth: 160,
-              border: `1px solid ${SAGE_LT}`, marginTop: 8
-            }}>
-              {[
-                { label: "📚 Books", href: "#books" },
-                { label: "💻 Online Course", href: "#online-course" },
-                { label: "🌿 Coaching", href: "#coaching" },
-              ].map(item => (
-                <a key={item.label} href={item.href} style={{
-                  display: "block", padding: "10px 20px",
-                  fontFamily: "Lato, sans-serif", fontSize: 13, color: DARK,
-                  textDecoration: "none", transition: "background 0.2s"
-                }}
-                  onMouseEnter={e => e.currentTarget.style.backgroundColor = SAGE_DIM}
-                  onMouseLeave={e => e.currentTarget.style.backgroundColor = "transparent"}
-                >{item.label}</a>
+            <div className="bilingual-nav__dropdown">
+              {navDropdownItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="bilingual-nav__dropdown-link"
+                >
+                  {item.label}
+                </a>
               ))}
             </div>
           )}
         </div>
 
-        {[
-          { label: "Blog", href: "#blog" },
-          { label: "Contact", href: "#contact" },
-        ].map((item) => (
-          <a key={item.label} href={item.href} style={{
-            fontFamily: "Lato, sans-serif", fontSize: 14, fontWeight: 600,
-            color: DARK, textDecoration: "none", letterSpacing: "0.05em",
-            transition: "color 0.2s"
-          }}
-            onMouseEnter={e => e.currentTarget.style.color = SAGE}
-            onMouseLeave={e => e.currentTarget.style.color = DARK}
-          >{item.label}</a>
-        ))}
+        <a href="#blog" className="bilingual-nav__link">Blog</a>
+        <a href="#contact" className="bilingual-nav__link">Contact</a>
 
-        <a href="https://bilingualroadmap.systeme.io/coaching" target="_blank" rel="noopener noreferrer"
-          style={{
-            backgroundColor: SAGE, color: WARM_WHITE,
-            fontFamily: "Lato, sans-serif", fontWeight: 700,
-            fontSize: 13, padding: "10px 22px", borderRadius: 99,
-            textDecoration: "none", letterSpacing: "0.05em",
-            transition: "opacity 0.2s"
-          }}>
+        <a
+          href="https://bilingualroadmap.systeme.io/coaching"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bilingual-btn bilingual-btn--primary bilingual-btn--nav"
+        >
           Work With Me
         </a>
       </div>
@@ -284,91 +272,50 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="home" style={{
-      minHeight: "100vh", backgroundColor: CREAM,
-      display: "flex", flexDirection: "column", justifyContent: "center",
-      padding: "120px 48px 80px", position: "relative", overflow: "hidden"
-    }}>
-      {/* Soft organic blob */}
-      <div style={{
-        position: "absolute", top: "10%", right: "-5%",
-        width: 500, height: 500, borderRadius: "62% 38% 46% 54% / 60% 44% 56% 40%",
-        backgroundColor: SAGE_LT, opacity: 0.25, pointerEvents: "none"
-      }} />
-      <div style={{
-        position: "absolute", bottom: "5%", left: "-8%",
-        width: 400, height: 400, borderRadius: "40% 60% 70% 30% / 45% 55% 45% 55%",
-        backgroundColor: DUSTY_ROSE, opacity: 0.2, pointerEvents: "none"
-      }} />
+    <section id="home" className="bilingual-hero">
+      <div className="bilingual-hero__blob bilingual-hero__blob--sage" />
+      <div className="bilingual-hero__blob bilingual-hero__blob--rose" />
 
-      <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center", position: "relative" }}>
-        <Reveal delay={0}>
-          <div style={{
-            display: "inline-block", fontFamily: "Lato, sans-serif",
-            fontSize: 12, fontWeight: 700, letterSpacing: "0.2em",
-            textTransform: "uppercase", color: SAGE, marginBottom: 20
-          }}>
+      <div className="bilingual-container bilingual-container--860 bilingual-hero__inner">
+        <Reveal>
+          <div className="bilingual-eyebrow">
             Bilingual Roadmap · Katharine Cannings
           </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <h1 style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: "clamp(2.4rem, 6vw, 4.8rem)",
-            fontWeight: 700, color: DARK, lineHeight: 1.15,
-            marginBottom: 12
-          }}>
+          <h1 className="bilingual-heading-1">
             Helping you{" "}
-            <span style={{ color: SAGE, fontStyle: "italic" }}>navigate</span>{" "}
+            <span className="bilingual-heading-1__accent">navigate</span>{" "}
             bilingual parenting
-            <br />with confidence.
+            <br />
+            with confidence.
           </h1>
         </Reveal>
 
         <Reveal delay={0.2}>
-          <p style={{
-            fontFamily: "Lato, sans-serif", fontSize: 19, lineHeight: 1.75,
-            color: MID, maxWidth: 580, margin: "24px auto 36px"
-          }}>
+          <p className="bilingual-lead">
             Imagine a world where your child can effortlessly switch between languages, embracing diverse cultures with ease. My mission is to make this dream a reality for your family.
           </p>
         </Reveal>
 
         <Reveal delay={0.3}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
-            <a href="#coaching" style={{
-              backgroundColor: SAGE, color: WARM_WHITE,
-              fontFamily: "Lato, sans-serif", fontWeight: 700,
-              fontSize: 15, padding: "16px 36px", borderRadius: 99,
-              textDecoration: "none", boxShadow: `0 4px 24px ${SAGE}40`,
-              transition: "all 0.3s"
-            }}>Discover How I Can Help</a>
-            <a href="#about" style={{
-              backgroundColor: "transparent", color: SAGE,
-              fontFamily: "Lato, sans-serif", fontWeight: 600,
-              fontSize: 15, padding: "16px 28px", borderRadius: 99,
-              textDecoration: "none", border: `2px solid ${SAGE_LT}`,
-              transition: "all 0.3s"
-            }}>Meet Katharine</a>
+          <div className="bilingual-hero__actions">
+            <a href="#coaching" className="bilingual-btn bilingual-btn--primary">
+              Discover How I Can Help
+            </a>
+            <a href="#about" className="bilingual-btn bilingual-btn--outline">
+              Meet Katharine
+            </a>
           </div>
         </Reveal>
 
-        {/* Credential strip */}
         <Reveal delay={0.4}>
-          <div style={{
-            display: "flex", flexWrap: "wrap", justifyContent: "center",
-            gap: 28, marginTop: 60, paddingTop: 40,
-            borderTop: `1px solid ${SAGE_LT}`
-          }}>
-            {[
-              { val: "20+", label: "Years of teaching experience" },
-              { val: "200+", label: "TV episodes presenting" },
-              { val: "2", label: "Books published" },
-            ].map((s, i) => (
-              <div key={i} style={{ textAlign: "center" }}>
-                <p style={{ fontFamily: "'Playfair Display', serif", fontSize: 36, fontWeight: 700, color: SAGE, margin: 0, lineHeight: 1 }}>{s.val}</p>
-                <p style={{ fontFamily: "Lato, sans-serif", fontSize: 12, color: MUTED, marginTop: 4, letterSpacing: "0.06em", textTransform: "uppercase" }}>{s.label}</p>
+          <div className="bilingual-hero__stats">
+            {heroStats.map((s) => (
+              <div key={s.label}>
+                <p className="bilingual-hero__stat-value">{s.val}</p>
+                <p className="bilingual-hero__stat-label">{s.label}</p>
               </div>
             ))}
           </div>
@@ -380,38 +327,27 @@ function Hero() {
 
 function PainSection() {
   return (
-    <section style={{ backgroundColor: WARM_WHITE, padding: "90px 48px" }}>
-      <div style={{ maxWidth: 980, margin: "0 auto" }}>
+    <section className="bilingual-pain">
+      <div className="bilingual-container bilingual-container--980">
         <Reveal>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
+          <div className="bilingual-section-header">
             <LeafDivider />
-            <h2 style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
-              fontWeight: 700, color: DARK, marginBottom: 16
-            }}>
-              Nurture Your Child's Bilingual Future Today
+            <h2 className="bilingual-heading-2">
+              Nurture Your Child&apos;s Bilingual Future Today
             </h2>
-            <p style={{ fontFamily: "Lato, sans-serif", fontSize: 17, color: MID, maxWidth: 560, margin: "0 auto", lineHeight: 1.7 }}>
-              Have you ever wondered how to successfully navigate the challenges of raising bilingual children in a busy, modern world? You're not alone.
+            <p className="bilingual-lead bilingual-lead--section">
+              Have you ever wondered how to successfully navigate the challenges of raising bilingual children in a busy, modern world? You&apos;re not alone.
             </p>
           </div>
         </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+        <div className="bilingual-pain__grid">
           {painPoints.map((p, i) => (
-            <Reveal key={i} delay={i * 0.06}>
-              <div style={{
-                backgroundColor: CREAM, borderRadius: 16, padding: "28px 24px",
-                border: `1px solid ${SAGE_LT}`,
-                transition: "transform 0.3s, box-shadow 0.3s"
-              }}
-                onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = `0 12px 32px rgba(125,155,118,0.15)`; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}
-              >
-                <div style={{ fontSize: 28, marginBottom: 12 }}>{p.emoji}</div>
-                <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 17, color: DARK, marginBottom: 8 }}>{p.headline}</h3>
-                <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: MID, lineHeight: 1.7, margin: 0 }}>{p.body}</p>
+            <Reveal key={p.headline} delay={i * 0.06}>
+              <div className="bilingual-pain__card">
+                <div className="bilingual-pain__emoji">{p.emoji}</div>
+                <h3 className="bilingual-heading-3">{p.headline}</h3>
+                <p className="bilingual-body bilingual-body--sm">{p.body}</p>
               </div>
             </Reveal>
           ))}
@@ -421,22 +357,20 @@ function PainSection() {
   );
 }
 
-// Testimonial 1 — scattered after pain points
 function Testimonial1() {
+  const t = testimonials[0];
   return (
-    <section style={{ backgroundColor: SAGE, padding: "60px 48px" }}>
-      <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
+    <section className="bilingual-testimonial bilingual-testimonial--sage">
+      <div className="bilingual-container bilingual-container--720">
         <Reveal>
-          <p style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: "clamp(1rem, 2.5vw, 1.3rem)", color: WARM_WHITE, lineHeight: 1.75, marginBottom: 24 }}>
-            "{testimonials[0].quote}"
-          </p>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, justifyContent: "center" }}>
-            <div style={{ width: 40, height: 40, borderRadius: "50%", backgroundColor: "rgba(255,255,255,0.25)", display: "flex", alignItems: "center", justifyContent: "center", color: WARM_WHITE, fontWeight: 700, fontFamily: "'Playfair Display', serif", fontSize: 16 }}>
-              {testimonials[0].initial}
+          <p className="bilingual-testimonial__quote">&ldquo;{t.quote}&rdquo;</p>
+          <div className="bilingual-testimonial__author">
+            <div className="bilingual-testimonial__avatar bilingual-testimonial__avatar--ghost">
+              {t.initial}
             </div>
-            <div style={{ textAlign: "left" }}>
-              <p style={{ color: WARM_WHITE, fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 14, margin: 0 }}>{testimonials[0].name}</p>
-              <p style={{ color: "rgba(255,255,255,0.7)", fontFamily: "Lato, sans-serif", fontSize: 12, margin: 0 }}>{testimonials[0].title}</p>
+            <div>
+              <p className="bilingual-testimonial__name">{t.name}</p>
+              <p className="bilingual-testimonial__role">{t.title}</p>
             </div>
           </div>
         </Reveal>
@@ -447,71 +381,59 @@ function Testimonial1() {
 
 function AboutSection() {
   return (
-    <section id="about" style={{ backgroundColor: CREAM, padding: "90px 48px" }}>
-      <div style={{ maxWidth: 980, margin: "0 auto" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
+    <section id="about" className="bilingual-about">
+      <div className="bilingual-container bilingual-container--980">
+        <div className="bilingual-about__grid">
           <Reveal direction="left">
-            <div style={{ position: "relative" }}>
-              <div style={{
-                borderRadius: "40% 60% 60% 40% / 50% 50% 50% 50%",
-                overflow: "hidden", aspectRatio: "1",
-                border: `4px solid ${SAGE_LT}`,
-                boxShadow: `0 20px 60px rgba(125,155,118,0.2)`
-              }}>
+            <div className="bilingual-about__photo-wrap">
+              <div className="bilingual-about__photo">
                 <img
                   src="https://bilingualroadmap.com/wp-content/uploads/2024/08/3.png"
                   alt="Katharine Cannings"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
-                  onError={e => { e.target.parentElement.style.backgroundColor = SAGE_DIM; e.target.style.display = "none"; }}
+                  className="bilingual-about__photo-img"
+                  onError={(e) =>
+                    handleImageError(e.currentTarget, "bilingual-about__photo")
+                  }
                 />
               </div>
-              {/* Floating badge */}
-              <div style={{
-                position: "absolute", bottom: 16, right: -16,
-                backgroundColor: WARM_WHITE, borderRadius: 12, padding: "12px 18px",
-                boxShadow: `0 8px 24px rgba(0,0,0,0.12)`, border: `1px solid ${SAGE_LT}`
-              }}>
-                <p style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 20, color: SAGE, margin: 0, lineHeight: 1 }}>20+</p>
-                <p style={{ fontFamily: "Lato, sans-serif", fontSize: 11, color: MID, margin: 0, letterSpacing: "0.05em" }}>Years Experience</p>
+              <div className="bilingual-about__badge">
+                <p className="bilingual-about__badge-value">20+</p>
+                <p className="bilingual-about__badge-label">Years Experience</p>
               </div>
             </div>
           </Reveal>
 
           <Reveal direction="right" delay={0.1}>
             <div>
-              <div style={{ display: "inline-block", fontFamily: "Lato, sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: SAGE, marginBottom: 16 }}>About Katharine</div>
-              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: DARK, marginBottom: 20, lineHeight: 1.2 }}>
-                Welcome! I'm Katharine Cannings.
+              <div className="bilingual-eyebrow bilingual-eyebrow--about">
+                About Katharine
+              </div>
+              <h2 className="bilingual-heading-2 bilingual-heading-2--about">
+                Welcome! I&apos;m Katharine Cannings.
               </h2>
-              <p style={{ fontFamily: "Lato, sans-serif", fontSize: 15, color: MID, lineHeight: 1.8, marginBottom: 14 }}>
-                I'm here to help you navigate the rewarding journey of raising bilingual children. With over 20 years of experience in education and as a mother of two bilingual teenagers, I understand the challenges and joys that come with nurturing multilingualism at home.
+              <p className="bilingual-body">
+                I&apos;m here to help you navigate the rewarding journey of raising bilingual children. With over 20 years of experience in education and as a mother of two bilingual teenagers, I understand the challenges and joys that come with nurturing multilingualism at home.
               </p>
-              <p style={{ fontFamily: "Lato, sans-serif", fontSize: 15, color: MID, lineHeight: 1.8, marginBottom: 24 }}>
-                From founding an English-speaking children's theatre company in Spain to presenting a national children's TV show — and as a founding member of Bilingual Family, a worldwide organisation promoting bilingualism — I'm committed to giving you the tools and support to integrate multiple languages into your child's daily routine seamlessly.
+              <p className="bilingual-body bilingual-body--about-last">
+                From founding an English-speaking children&apos;s theatre company in Spain to presenting a national children&apos;s TV show — and as a founding member of Bilingual Family, a worldwide organisation promoting bilingualism — I&apos;m committed to giving you the tools and support to integrate multiple languages into your child&apos;s daily routine seamlessly.
               </p>
 
-              {/* Timeline */}
-              <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 28 }}>
-                {[
-                  { icon: "🎭", text: "Founded La Hora del Cuento — English children's theatre in Spain" },
-                  { icon: "📺", text: "Presented 200+ episodes of national children's TV show in English" },
-                  { icon: "🌍", text: "Founding member of Bilingual Family (formerly PEaCH)" },
-                  { icon: "📚", text: "Author of Fluent Families + Toddler Talk Times Two" },
-                ].map((item, i) => (
-                  <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                    <span style={{ fontSize: 16, flexShrink: 0, marginTop: 1 }}>{item.icon}</span>
-                    <p style={{ fontFamily: "Lato, sans-serif", fontSize: 13, color: MID, margin: 0, lineHeight: 1.5 }}>{item.text}</p>
+              <div className="bilingual-about__timeline">
+                {aboutTimeline.map((item) => (
+                  <div key={item.text} className="bilingual-about__timeline-item">
+                    <span className="bilingual-about__timeline-icon">{item.icon}</span>
+                    <p className="bilingual-body bilingual-body--xs">{item.text}</p>
                   </div>
                 ))}
               </div>
-              <a href="https://bilingualroadmap.systeme.io/coaching" target="_blank" rel="noopener noreferrer"
-                style={{
-                  backgroundColor: SAGE, color: WARM_WHITE,
-                  fontFamily: "Lato, sans-serif", fontWeight: 700,
-                  fontSize: 14, padding: "14px 28px", borderRadius: 99,
-                  textDecoration: "none", display: "inline-block"
-                }}>
-                Let's Embark on This Journey Together →
+
+              <a
+                href="https://bilingualroadmap.systeme.io/coaching"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bilingual-btn bilingual-btn--primary bilingual-btn--primary-sm"
+              >
+                Let&apos;s Embark on This Journey Together →
               </a>
             </div>
           </Reveal>
@@ -521,67 +443,64 @@ function AboutSection() {
   );
 }
 
+function ServiceCard({ service }) {
+  const theme = service.theme;
+  return (
+    <div
+      id={service.id}
+      className={`bilingual-service-card bilingual-service-card--${theme}`}
+    >
+      <div>
+        <span className={`bilingual-service-card__tag bilingual-service-card__tag--${theme}`}>
+          {service.tag}
+        </span>
+        <h3 className="bilingual-heading-3 bilingual-heading-3--service">
+          {service.title}
+        </h3>
+        <p className={`bilingual-tagline bilingual-service-card__tagline--${theme}`}>
+          {service.tagline}
+        </p>
+        <p className="bilingual-body bilingual-body--service">{service.body}</p>
+        <a
+          href={service.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`bilingual-btn bilingual-btn--primary-xs bilingual-btn--${theme}-service`}
+        >
+          {service.cta}
+        </a>
+      </div>
+      <div>
+        <p className="bilingual-label bilingual-label--includes">What&apos;s included:</p>
+        {service.includes.map((item) => (
+          <div key={item} className="bilingual-service-card__includes-item">
+            <span className={`bilingual-service-card__bullet--${theme}`}>✦</span>
+            <p className="bilingual-body bilingual-body--xs">{item}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ServicesSection() {
   return (
-    <section id="services" style={{ backgroundColor: WARM_WHITE, padding: "90px 48px" }}>
-      <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+    <section id="services" className="bilingual-services">
+      <div className="bilingual-container bilingual-container--1000">
         <Reveal>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
+          <div className="bilingual-section-header">
             <LeafDivider />
-            <h2 style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
-              fontWeight: 700, color: DARK, marginBottom: 16
-            }}>
-              Books, Course & Coaching
-            </h2>
-            <p style={{ fontFamily: "Lato, sans-serif", fontSize: 17, color: MID, maxWidth: 520, margin: "0 auto" }}>
-              Whether you're just starting out or looking for personalised guidance, there's a path for every family.
+            <h2 className="bilingual-heading-2">Books, Course &amp; Coaching</h2>
+            <p className="bilingual-lead bilingual-lead--section-narrow">
+              Whether you&apos;re just starting out or looking for personalised guidance, there&apos;s a path for every family.
             </p>
           </div>
         </Reveal>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+        <div className="bilingual-services__list">
           {services.map((s, i) => (
             <Reveal key={s.id} delay={i * 0.1}>
-              <div id={s.id} style={{
-                backgroundColor: CREAM, borderRadius: 20, padding: "40px 40px",
-                border: `1px solid ${s.color}30`,
-                display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40, alignItems: "start",
-                boxShadow: `0 4px 24px rgba(0,0,0,0.05)`
-              }}>
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-                    <span style={{
-                      fontFamily: "Lato, sans-serif", fontSize: 11, fontWeight: 700,
-                      letterSpacing: "0.15em", textTransform: "uppercase",
-                      padding: "4px 12px", borderRadius: 99,
-                      backgroundColor: `${s.color}20`, color: s.color
-                    }}>{s.tag}</span>
-                  </div>
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: "clamp(1.3rem, 2.5vw, 1.8rem)", color: DARK, marginBottom: 8, lineHeight: 1.3 }}>{s.title}</h3>
-                  <p style={{ fontFamily: "Lato, sans-serif", fontStyle: "italic", fontSize: 15, color: s.color, marginBottom: 14 }}>{s.tagline}</p>
-                  <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: MID, lineHeight: 1.75, marginBottom: 24 }}>{s.body}</p>
-                  <a href={s.link} target="_blank" rel="noopener noreferrer"
-                    style={{
-                      display: "inline-block", backgroundColor: s.color, color: WARM_WHITE,
-                      fontFamily: "Lato, sans-serif", fontWeight: 700,
-                      fontSize: 14, padding: "12px 28px", borderRadius: 99,
-                      textDecoration: "none"
-                    }}>
-                    {s.cta}
-                  </a>
-                </div>
-                <div>
-                  <p style={{ fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 13, color: DARK, marginBottom: 16, letterSpacing: "0.05em", textTransform: "uppercase" }}>What's included:</p>
-                  {s.includes.map((item, j) => (
-                    <div key={j} style={{ display: "flex", gap: 10, marginBottom: 10, alignItems: "flex-start" }}>
-                      <span style={{ color: s.color, flexShrink: 0, marginTop: 1 }}>✦</span>
-                      <p style={{ fontFamily: "Lato, sans-serif", fontSize: 14, color: MID, margin: 0, lineHeight: 1.5 }}>{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <ServiceCard service={s} />
             </Reveal>
           ))}
         </div>
@@ -590,24 +509,28 @@ function ServicesSection() {
   );
 }
 
-// Testimonial 2 — after services
 function Testimonial2() {
+  const t = testimonials[1];
   return (
-    <section style={{ backgroundColor: CREAM, padding: "60px 48px" }}>
-      <div style={{ maxWidth: 760, margin: "0 auto" }}>
+    <section className="bilingual-testimonial bilingual-testimonial--cream">
+      <div className="bilingual-container bilingual-container--760">
         <Reveal>
-          <div style={{ backgroundColor: WARM_WHITE, borderRadius: 20, padding: "40px 48px", border: `1px solid ${SAGE_LT}`, position: "relative" }}>
-            <span style={{ position: "absolute", top: 20, left: 28, fontFamily: "'Playfair Display', serif", fontSize: 60, color: SAGE_LT, lineHeight: 1 }}>"</span>
-            <p style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: "clamp(1rem, 2vw, 1.15rem)", color: DARK, lineHeight: 1.8, marginBottom: 24, paddingTop: 20 }}>
-              {testimonials[1].quote}
+          <div className="bilingual-testimonial__card">
+            <span className="bilingual-testimonial__mark">&ldquo;</span>
+            <p className="bilingual-testimonial__quote bilingual-testimonial__quote--dark">
+              {t.quote}
             </p>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <div style={{ width: 40, height: 40, borderRadius: "50%", backgroundColor: SAGE, display: "flex", alignItems: "center", justifyContent: "center", color: WARM_WHITE, fontWeight: 700, fontFamily: "'Playfair Display', serif", fontSize: 16 }}>
-                {testimonials[1].initial}
+            <div className="bilingual-testimonial__author bilingual-testimonial__author--left">
+              <div className="bilingual-testimonial__avatar bilingual-testimonial__avatar--sage">
+                {t.initial}
               </div>
               <div>
-                <p style={{ color: DARK, fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 14, margin: 0 }}>{testimonials[1].name}</p>
-                <p style={{ color: MUTED, fontFamily: "Lato, sans-serif", fontSize: 12, margin: 0 }}>{testimonials[1].title}</p>
+                <p className="bilingual-testimonial__name bilingual-testimonial__name--dark">
+                  {t.name}
+                </p>
+                <p className="bilingual-testimonial__role bilingual-testimonial__role--muted">
+                  {t.title}
+                </p>
               </div>
             </div>
           </div>
@@ -619,40 +542,37 @@ function Testimonial2() {
 
 function FreeResourcesSection() {
   return (
-    <section style={{ backgroundColor: DUSTY_ROSE + "40", padding: "80px 48px" }}>
-      <div style={{ maxWidth: 900, margin: "0 auto" }}>
+    <section className="bilingual-resources">
+      <div className="bilingual-container bilingual-container--900">
         <Reveal>
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
+          <div className="bilingual-section-header bilingual-section-header--resources">
             <LeafDivider />
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", fontWeight: 700, color: DARK, marginBottom: 12 }}>
+            <h2 className="bilingual-heading-2 bilingual-heading-2--resources">
               Free Resources for Your Family
             </h2>
-            <p style={{ fontFamily: "Lato, sans-serif", fontSize: 16, color: MID, maxWidth: 480, margin: "0 auto" }}>
-              Download these guides and start supporting your child's bilingual journey today — completely free.
+            <p className="bilingual-lead bilingual-lead--resources">
+              Download these guides and start supporting your child&apos;s bilingual journey today — completely free.
             </p>
           </div>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
+
+        <div className="bilingual-resources__grid">
           {freeResources.map((r, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <a href={r.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", display: "block" }}>
-                <div style={{
-                  backgroundColor: WARM_WHITE, borderRadius: 16, padding: "28px 24px",
-                  border: `1px solid ${CORAL_LT}`, height: "100%",
-                  transition: "transform 0.3s, box-shadow 0.3s"
-                }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = `0 12px 32px rgba(217,123,106,0.2)`; }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}
-                >
-                  <div style={{ fontSize: 32, marginBottom: 12 }}>{r.emoji}</div>
-                  <p style={{
-                    fontFamily: "Lato, sans-serif", fontSize: 11, fontWeight: 700,
-                    letterSpacing: "0.12em", textTransform: "uppercase",
-                    color: CORAL, marginBottom: 8
-                  }}>FREE DOWNLOAD</p>
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 16, color: DARK, marginBottom: 10 }}>{r.title}</h3>
-                  <p style={{ fontFamily: "Lato, sans-serif", fontSize: 13, color: MID, lineHeight: 1.6, margin: 0 }}>{r.desc}</p>
-                  <p style={{ fontFamily: "Lato, sans-serif", fontSize: 13, color: CORAL, fontWeight: 700, marginTop: 14 }}>Download Free →</p>
+            <Reveal key={r.title} delay={i * 0.08}>
+              <a
+                href={r.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bilingual-resources__link"
+              >
+                <div className="bilingual-resources__card">
+                  <div className="bilingual-resources__emoji">{r.emoji}</div>
+                  <p className="bilingual-label bilingual-label--coral">FREE DOWNLOAD</p>
+                  <h3 className="bilingual-heading-3 bilingual-heading-3--card">{r.title}</h3>
+                  <p className="bilingual-body bilingual-body--card">{r.desc}</p>
+                  <p className="bilingual-link-text bilingual-link-text--coral">
+                    Download Free →
+                  </p>
                 </div>
               </a>
             </Reveal>
@@ -665,44 +585,49 @@ function FreeResourcesSection() {
 
 function BlogSection() {
   return (
-    <section id="blog" style={{ backgroundColor: WARM_WHITE, padding: "90px 48px" }}>
-      <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+    <section id="blog" className="bilingual-blog">
+      <div className="bilingual-container bilingual-container--1000">
         <Reveal>
-          <div style={{ textAlign: "center", marginBottom: 52 }}>
+          <div className="bilingual-section-header bilingual-section-header--blog">
             <LeafDivider />
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: DARK, marginBottom: 12 }}>
-              News & Articles for Bilingual Families
+            <h2 className="bilingual-heading-2">
+              News &amp; Articles for Bilingual Families
             </h2>
-            <p style={{ fontFamily: "Lato, sans-serif", fontSize: 16, color: MID, maxWidth: 480, margin: "0 auto" }}>
+            <p className="bilingual-lead bilingual-lead--blog">
               Practical advice, real stories, and fresh ideas to support your bilingual journey.
             </p>
           </div>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 24 }}>
+
+        <div className="bilingual-blog__grid">
           {blogPosts.map((post, i) => (
-            <Reveal key={i} delay={i * 0.07}>
-              <a href={post.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", display: "block" }}>
-                <div style={{
-                  backgroundColor: CREAM, borderRadius: 16, overflow: "hidden",
-                  border: `1px solid ${SAGE_LT}`, height: "100%",
-                  transition: "transform 0.3s, box-shadow 0.3s"
-                }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = `0 12px 32px rgba(125,155,118,0.15)`; }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}
-                >
-                  <div style={{ height: 180, overflow: "hidden" }}>
-                    <img src={post.img} alt={post.title}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.4s" }}
-                      onMouseEnter={e => e.currentTarget.style.transform = "scale(1.05)"}
-                      onMouseLeave={e => e.currentTarget.style.transform = "none"}
-                      onError={e => { e.target.parentElement.style.backgroundColor = SAGE_DIM; e.target.style.display = "none"; }}
+            <Reveal key={post.title} delay={i * 0.07}>
+              <a
+                href={post.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bilingual-blog__link"
+              >
+                <div className="bilingual-blog__card">
+                  <div className="bilingual-blog__image-wrap">
+                    <img
+                      src={post.img}
+                      alt={post.title}
+                      className="bilingual-blog__image"
+                      onError={(e) =>
+                        handleImageError(e.currentTarget, "bilingual-blog__image-wrap")
+                      }
                     />
                   </div>
-                  <div style={{ padding: "20px 20px 24px" }}>
-                    <p style={{ fontFamily: "Lato, sans-serif", fontSize: 11, fontWeight: 700, color: SAGE, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>Bilingual Family</p>
-                    <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 16, color: DARK, marginBottom: 10, lineHeight: 1.4 }}>{post.title}</h3>
-                    <p style={{ fontFamily: "Lato, sans-serif", fontSize: 13, color: MID, lineHeight: 1.65, marginBottom: 14 }}>{post.excerpt}</p>
-                    <p style={{ fontFamily: "Lato, sans-serif", fontSize: 13, fontWeight: 700, color: SAGE }}>Read More →</p>
+                  <div className="bilingual-blog__body">
+                    <p className="bilingual-label">Bilingual Family</p>
+                    <h3 className="bilingual-heading-3 bilingual-heading-3--blog">
+                      {post.title}
+                    </h3>
+                    <p className="bilingual-body bilingual-body--blog">{post.excerpt}</p>
+                    <p className="bilingual-link-text bilingual-link-text--sage">
+                      Read More →
+                    </p>
                   </div>
                 </div>
               </a>
@@ -714,24 +639,26 @@ function BlogSection() {
   );
 }
 
-// Testimonial 3 — before contact
 function Testimonial3() {
+  const t = testimonials[2];
   return (
-    <section style={{ backgroundColor: CREAM, padding: "60px 48px" }}>
-      <div style={{ maxWidth: 760, margin: "0 auto" }}>
+    <section className="bilingual-testimonial bilingual-testimonial--cream">
+      <div className="bilingual-container bilingual-container--760">
         <Reveal>
-          <div style={{ textAlign: "center", marginBottom: 8 }}>
-            <p style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: "clamp(1rem, 2.2vw, 1.2rem)", color: DARK, lineHeight: 1.8, marginBottom: 20, maxWidth: 640, margin: "0 auto 24px" }}>
-              "{testimonials[2].quote}"
-            </p>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, justifyContent: "center" }}>
-              <div style={{ width: 40, height: 40, borderRadius: "50%", backgroundColor: CORAL, display: "flex", alignItems: "center", justifyContent: "center", color: WARM_WHITE, fontWeight: 700, fontFamily: "'Playfair Display', serif", fontSize: 16 }}>
-                {testimonials[2].initial}
-              </div>
-              <div style={{ textAlign: "left" }}>
-                <p style={{ color: DARK, fontFamily: "Lato, sans-serif", fontWeight: 700, fontSize: 14, margin: 0 }}>{testimonials[2].name}</p>
-                <p style={{ color: MUTED, fontFamily: "Lato, sans-serif", fontSize: 12, margin: 0 }}>{testimonials[2].title}</p>
-              </div>
+          <p className="bilingual-testimonial__quote bilingual-testimonial__quote--centered">
+            &ldquo;{t.quote}&rdquo;
+          </p>
+          <div className="bilingual-testimonial__author">
+            <div className="bilingual-testimonial__avatar bilingual-testimonial__avatar--coral">
+              {t.initial}
+            </div>
+            <div>
+              <p className="bilingual-testimonial__name bilingual-testimonial__name--dark">
+                {t.name}
+              </p>
+              <p className="bilingual-testimonial__role bilingual-testimonial__role--muted">
+                {t.title}
+              </p>
             </div>
           </div>
         </Reveal>
@@ -743,56 +670,52 @@ function Testimonial3() {
 function ContactSection() {
   const [email, setEmail] = useState("");
   return (
-    <section id="contact" style={{ backgroundColor: SAGE, padding: "90px 48px" }}>
-      <div style={{ maxWidth: 680, margin: "0 auto", textAlign: "center" }}>
+    <section id="contact" className="bilingual-contact">
+      <div className="bilingual-container bilingual-container--680">
         <Reveal>
-          <h2 style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: "clamp(2rem, 4vw, 3rem)",
-            fontWeight: 700, color: WARM_WHITE, marginBottom: 16, lineHeight: 1.2
-          }}>
-            Let's embark on this<br />
-            <span style={{ fontStyle: "italic" }}>bilingual journey together.</span>
+          <h2 className="bilingual-heading-2 bilingual-heading-2--contact">
+            Let&apos;s embark on this
+            <br />
+            <span className="bilingual-heading-2__italic">bilingual journey together.</span>
           </h2>
-          <p style={{ fontFamily: "Lato, sans-serif", fontSize: 17, color: "rgba(255,255,255,0.85)", lineHeight: 1.7, marginBottom: 40, maxWidth: 480, margin: "0 auto 40px" }}>
+          <p className="bilingual-lead bilingual-lead--contact">
             Sign up to receive free resources, tips and news for parents in bilingual families. No spam — just practical support for your journey.
           </p>
-          <div style={{ display: "flex", gap: 12, maxWidth: 460, margin: "0 auto 24px", flexWrap: "wrap" }}>
+          <div className="bilingual-contact__form">
             <input
               type="email"
               value={email}
-              onChange={e => setEmail(e.target.value)}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Your email address"
-              style={{
-                flex: 1, padding: "14px 20px", borderRadius: 99, border: "none",
-                fontFamily: "Lato, sans-serif", fontSize: 14,
-                outline: "none", minWidth: 200
-              }}
+              className="bilingual-contact__input"
             />
-            <button
-              style={{
-                backgroundColor: CORAL, color: WARM_WHITE,
-                fontFamily: "Lato, sans-serif", fontWeight: 700,
-                fontSize: 14, padding: "14px 28px", borderRadius: 99,
-                border: "none", cursor: "pointer", transition: "opacity 0.2s"
-              }}
-              onMouseEnter={e => e.currentTarget.style.opacity = "0.9"}
-              onMouseLeave={e => e.currentTarget.style.opacity = "1"}
-            >
+            <button type="button" className="bilingual-btn bilingual-btn--coral">
               Sign Up Free
             </button>
           </div>
-          <p style={{ fontFamily: "Lato, sans-serif", fontSize: 13, color: "rgba(255,255,255,0.6)" }}>
+          <p className="bilingual-contact__note">
             Or email directly:{" "}
-            <a href="mailto:hello@bilingualroadmap.com" style={{ color: "rgba(255,255,255,0.9)", fontWeight: 600 }}>
+            <a href="mailto:hello@bilingualroadmap.com" className="bilingual-contact__email-link">
               hello@bilingualroadmap.com
             </a>
           </p>
-          <div style={{ display: "flex", gap: 20, justifyContent: "center", marginTop: 32 }}>
-            <a href="http://www.facebook.com/bilingualroadmap" target="_blank" rel="noopener noreferrer"
-              style={{ color: "rgba(255,255,255,0.8)", fontFamily: "Lato, sans-serif", fontSize: 13, textDecoration: "none" }}>Facebook</a>
-            <a href="http://www.instagram.com/bilingualroadmap/" target="_blank" rel="noopener noreferrer"
-              style={{ color: "rgba(255,255,255,0.8)", fontFamily: "Lato, sans-serif", fontSize: 13, textDecoration: "none" }}>Instagram</a>
+          <div className="bilingual-contact__social">
+            <a
+              href="http://www.facebook.com/bilingualroadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bilingual-contact__social-link"
+            >
+              Facebook
+            </a>
+            <a
+              href="http://www.instagram.com/bilingualroadmap/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bilingual-contact__social-link"
+            >
+              Instagram
+            </a>
           </div>
         </Reveal>
       </div>
@@ -802,31 +725,31 @@ function ContactSection() {
 
 function Footer() {
   return (
-    <footer style={{ backgroundColor: DARK, padding: "28px 48px" }}>
-      <div style={{ maxWidth: 980, margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+    <footer className="bilingual-footer">
+      <div className="bilingual-container bilingual-container--980 bilingual-footer__inner">
         <div>
-          <p style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 14, color: SAGE, margin: 0 }}>Bilingual Roadmap</p>
-          <p style={{ fontFamily: "Lato, sans-serif", fontSize: 11, color: "#666", margin: "2px 0 0", letterSpacing: "0.05em" }}>Creating your bilingual home</p>
+          <p className="bilingual-footer__brand">Bilingual Roadmap</p>
+          <p className="bilingual-footer__tagline">Creating your bilingual home</p>
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
-          {[
-            { href: "https://bilingualroadmap.com/blog/", label: "Blog" },
-            { href: "https://bilingualroadmap.com/privacy-policy/", label: "Privacy Policy" },
-            { href: "https://bilingualroadmap.com/terms-and-conditions/", label: "Terms" },
-            { href: "mailto:hello@bilingualroadmap.com", label: "Contact" },
-          ].map(l => (
-            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer"
-              style={{ color: "#666", fontFamily: "Lato, sans-serif", fontSize: 11, textDecoration: "none", letterSpacing: "0.06em" }}>
+        <div className="bilingual-footer__links">
+          {footerLinks.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bilingual-footer__link"
+            >
               {l.label}
             </a>
           ))}
         </div>
-        <a href="https://arshtechguru.square.site" target="_blank" rel="noopener noreferrer"
-          style={{
-            fontFamily: "Lato, sans-serif", fontSize: 10, color: "#444",
-            textDecoration: "none", padding: "4px 10px",
-            border: "1px solid #333", borderRadius: 4, letterSpacing: "0.05em"
-          }}>
+        <a
+          href="https://arshtechguru.square.site"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bilingual-footer__credit"
+        >
           ✦ Built by Arsh · Tech Concierge
         </a>
       </div>
@@ -836,16 +759,7 @@ function Footer() {
 
 export default function BilingualRoadmap() {
   return (
-    <div style={{ backgroundColor: CREAM }}>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400;600;700&display=swap');
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        ::selection { background: rgba(125,155,118,0.25); }
-        html { scroll-behavior: smooth; }
-        @media (max-width: 768px) {
-          .two-col { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
+    <div className="bilingual-page">
       <Nav />
       <Hero />
       <PainSection />

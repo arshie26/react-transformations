@@ -1,0 +1,480 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+.joie-page {
+  --joie-pink: #E84393;
+  --joie-teal: #4DC8C8;
+  --joie-green: #8CC63F;
+  --joie-orange: #F7941D;
+  --joie-yellow: #FFF176;
+  --joie-bg-pink: #FDF0F5;
+  --joie-bg-white: #FFFFFF;
+  --joie-text-dark: #2D2D2D;
+  --joie-text-mid: #666666;
+  --joie-border-pink-light: #FCE4F0;
+  --joie-border-pink-mid: #F5B8D4;
+  --joie-pink-muted: #C0706A;
+  --joie-pink-light-bg: #FFF0F5;
+  --joie-green-light-bg: #F0FBF5;
+  --joie-pink-on-pink: #FCE4F0;
+  --joie-teal-light: #E0FAFA;
+  --joie-teal-muted: #B2EDED;
+  --joie-footer-badge-bg: #E8E8E8;
+  --joie-font-display: 'Fredoka One', cursive;
+  --joie-font-body: 'Nunito', sans-serif;
+
+  background-color: var(--joie-bg-pink);
+  font-family: var(--joie-font-body);
+  min-height: 100vh;
+}
+
+/* ─── Typography helpers ─────────────────────────────────────── */
+
+.joie-heading {
+  font-family: var(--joie-font-display);
+  color: var(--joie-text-dark);
+}
+
+.joie-heading--white {
+  color: var(--joie-bg-white);
+}
+
+.joie-heading--pink {
+  color: var(--joie-pink);
+}
+
+.joie-body {
+  font-family: var(--joie-font-body);
+  color: var(--joie-text-dark);
+}
+
+.joie-body--mid {
+  color: var(--joie-text-mid);
+}
+
+.joie-body--white {
+  color: var(--joie-bg-white);
+}
+
+.joie-body--on-pink {
+  color: var(--joie-pink-on-pink);
+}
+
+/* ─── Buttons & links ────────────────────────────────────────── */
+
+.joie-btn {
+  font-family: var(--joie-font-body);
+  font-weight: 700;
+  transition: opacity 0.15s ease;
+}
+
+.joie-btn:hover {
+  opacity: 0.9;
+}
+
+.joie-btn--pink {
+  background-color: var(--joie-pink);
+  color: var(--joie-bg-white);
+}
+
+.joie-btn--white {
+  background-color: var(--joie-bg-white);
+  color: var(--joie-pink);
+}
+
+.joie-btn--teal {
+  background-color: var(--joie-teal);
+  color: var(--joie-bg-white);
+}
+
+.joie-btn--orange {
+  background-color: var(--joie-orange);
+  color: var(--joie-bg-white);
+}
+
+.joie-link--teal {
+  color: var(--joie-teal);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Nav ────────────────────────────────────────────────────── */
+
+.joie-nav__cta {
+  background-color: var(--joie-pink);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Hero ───────────────────────────────────────────────────── */
+
+.joie-hero__badge {
+  background-color: var(--joie-yellow);
+  color: var(--joie-text-dark);
+  font-family: var(--joie-font-body);
+}
+
+.joie-hero__title {
+  color: var(--joie-pink);
+  font-family: var(--joie-font-display);
+}
+
+.joie-hero__title-accent {
+  color: var(--joie-teal);
+}
+
+.joie-hero__lead {
+  color: var(--joie-text-dark);
+  font-family: var(--joie-font-body);
+}
+
+.joie-hero__sub {
+  color: var(--joie-text-mid);
+  font-family: var(--joie-font-body);
+}
+
+.joie-hero__cta {
+  background-color: var(--joie-pink);
+  font-family: var(--joie-font-body);
+}
+
+.joie-hero__fine-print {
+  color: var(--joie-text-mid);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Pain points ────────────────────────────────────────────── */
+
+.joie-pain-points {
+  background-color: var(--joie-bg-white);
+}
+
+.joie-pain-points__card {
+  border: 2px solid var(--joie-border-pink-light);
+  background-color: var(--joie-bg-pink);
+}
+
+.joie-pain-points__card-title {
+  color: var(--joie-text-dark);
+  font-family: var(--joie-font-body);
+}
+
+.joie-pain-points__card-body {
+  color: var(--joie-text-mid);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Testimonials ───────────────────────────────────────────── */
+
+.joie-testimonial--bg-pink {
+  background-color: var(--joie-bg-pink);
+}
+
+.joie-testimonial--bg-white {
+  background-color: var(--joie-bg-white);
+}
+
+.joie-testimonial__card {
+  background-color: var(--joie-bg-white);
+}
+
+.joie-testimonial--accent-teal .joie-testimonial__card {
+  border: 2px solid var(--joie-teal);
+}
+
+.joie-testimonial--accent-orange .joie-testimonial__card {
+  border: 2px solid var(--joie-orange);
+}
+
+.joie-testimonial--accent-green .joie-testimonial__card {
+  border: 2px solid var(--joie-green);
+}
+
+.joie-testimonial--accent-teal .joie-testimonial__summary {
+  color: var(--joie-teal);
+}
+
+.joie-testimonial--accent-orange .joie-testimonial__summary {
+  color: var(--joie-orange);
+}
+
+.joie-testimonial--accent-green .joie-testimonial__summary {
+  color: var(--joie-green);
+}
+
+.joie-testimonial__summary {
+  font-family: var(--joie-font-display);
+}
+
+.joie-testimonial__quote {
+  color: var(--joie-text-mid);
+  font-family: var(--joie-font-body);
+}
+
+.joie-testimonial--accent-teal .joie-testimonial__avatar {
+  background-color: var(--joie-teal);
+}
+
+.joie-testimonial--accent-orange .joie-testimonial__avatar {
+  background-color: var(--joie-orange);
+}
+
+.joie-testimonial--accent-green .joie-testimonial__avatar {
+  background-color: var(--joie-green);
+}
+
+.joie-testimonial__avatar {
+  color: var(--joie-bg-white);
+}
+
+.joie-testimonial__name {
+  color: var(--joie-text-dark);
+  font-family: var(--joie-font-body);
+}
+
+.joie-testimonial__business {
+  color: var(--joie-text-mid);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Credibility bridge ───────────────────────────────────────── */
+
+.joie-credibility {
+  background-color: var(--joie-pink);
+}
+
+.joie-credibility__photo {
+  border: 4px solid var(--joie-bg-white);
+}
+
+.joie-credibility__eyebrow {
+  color: var(--joie-bg-white);
+  font-family: var(--joie-font-body);
+}
+
+.joie-credibility__title {
+  font-family: var(--joie-font-display);
+}
+
+.joie-credibility__body {
+  color: var(--joie-pink-on-pink);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Offers ───────────────────────────────────────────────────── */
+
+.joie-offers {
+  background-color: var(--joie-bg-white);
+}
+
+.joie-offer {
+  background-color: var(--joie-bg-pink);
+}
+
+.joie-offer--teal {
+  border: 3px solid var(--joie-teal);
+}
+
+.joie-offer--orange {
+  border: 3px solid var(--joie-orange);
+}
+
+.joie-offer--teal .joie-offer__tag {
+  background-color: var(--joie-teal);
+}
+
+.joie-offer--orange .joie-offer__tag {
+  background-color: var(--joie-orange);
+}
+
+.joie-offer__tag {
+  color: var(--joie-bg-white);
+  font-family: var(--joie-font-body);
+}
+
+.joie-offer--teal .joie-offer__name,
+.joie-offer--teal .joie-offer__price,
+.joie-offer--teal .joie-offer__check {
+  color: var(--joie-teal);
+}
+
+.joie-offer--orange .joie-offer__name,
+.joie-offer--orange .joie-offer__price,
+.joie-offer--orange .joie-offer__check {
+  color: var(--joie-orange);
+}
+
+.joie-offer__name {
+  font-family: var(--joie-font-display);
+}
+
+.joie-offer__description,
+.joie-offer__price-note {
+  color: var(--joie-text-mid);
+  font-family: var(--joie-font-body);
+}
+
+.joie-offer__list-item {
+  color: var(--joie-text-dark);
+  font-family: var(--joie-font-body);
+}
+
+.joie-offer__price {
+  font-family: var(--joie-font-display);
+}
+
+.joie-offer--teal .joie-offer__cta {
+  background-color: var(--joie-teal);
+}
+
+.joie-offer--orange .joie-offer__cta {
+  background-color: var(--joie-orange);
+}
+
+.joie-offer__cta {
+  color: var(--joie-bg-white);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Transformation ───────────────────────────────────────────── */
+
+.joie-transformation {
+  background-color: var(--joie-bg-pink);
+}
+
+.joie-transformation__before {
+  background-color: var(--joie-pink-light-bg);
+  border: 2px solid var(--joie-border-pink-mid);
+}
+
+.joie-transformation__before-label {
+  color: var(--joie-pink-muted);
+  font-family: var(--joie-font-body);
+}
+
+.joie-transformation__after {
+  background-color: var(--joie-green-light-bg);
+  border: 2px solid var(--joie-green);
+}
+
+.joie-transformation__after-label {
+  color: var(--joie-green);
+  font-family: var(--joie-font-body);
+}
+
+.joie-transformation__after-check {
+  color: var(--joie-green);
+}
+
+.joie-transformation__item-text {
+  color: var(--joie-text-mid);
+  font-family: var(--joie-font-body);
+}
+
+.joie-transformation__item-text--strong {
+  color: var(--joie-text-dark);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Join ─────────────────────────────────────────────────────── */
+
+.joie-join {
+  background-color: var(--joie-teal);
+}
+
+.joie-join__eyebrow {
+  color: var(--joie-bg-white);
+  font-family: var(--joie-font-body);
+}
+
+.joie-join__title {
+  font-family: var(--joie-font-display);
+}
+
+.joie-join__lead {
+  color: var(--joie-teal-light);
+  font-family: var(--joie-font-body);
+}
+
+.joie-join__note {
+  color: var(--joie-teal-muted);
+  font-family: var(--joie-font-body);
+}
+
+.joie-join__cta {
+  background-color: var(--joie-pink);
+  color: var(--joie-bg-white);
+  font-family: var(--joie-font-body);
+}
+
+.joie-join__fine-print {
+  font-family: var(--joie-font-body);
+}
+
+/* ─── FAQ ────────────────────────────────────────────────────────── */
+
+.joie-faq {
+  background-color: var(--joie-bg-white);
+}
+
+.joie-faq__item {
+  border: 2px solid var(--joie-border-pink-light);
+}
+
+.joie-faq__trigger {
+  font-family: var(--joie-font-body);
+  background-color: var(--joie-bg-white);
+}
+
+.joie-faq__item--open .joie-faq__trigger {
+  background-color: var(--joie-bg-pink);
+}
+
+.joie-faq__question {
+  color: var(--joie-text-dark);
+}
+
+.joie-faq__icon {
+  color: var(--joie-pink);
+}
+
+.joie-faq__answer {
+  color: var(--joie-text-mid);
+  background-color: var(--joie-bg-pink);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Final CTA ──────────────────────────────────────────────────── */
+
+.joie-final-cta {
+  background-color: var(--joie-pink);
+}
+
+.joie-final-cta__title {
+  font-family: var(--joie-font-display);
+}
+
+.joie-final-cta__body {
+  color: var(--joie-pink-on-pink);
+  font-family: var(--joie-font-body);
+}
+
+.joie-final-cta__btn {
+  background-color: var(--joie-bg-white);
+  color: var(--joie-pink);
+  font-family: var(--joie-font-body);
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────── */
+
+.joie-footer {
+  background-color: var(--joie-bg-pink);
+}
+
+.joie-footer__copy {
+  color: var(--joie-text-mid);
+  font-family: var(--joie-font-body);
+}
+
+.joie-footer__badge {
+  background-color: var(--joie-footer-badge-bg);
+  color: var(--joie-text-mid);
+  font-family: var(--joie-font-body);
+}
